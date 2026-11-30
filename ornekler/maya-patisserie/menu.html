@@ -176,6 +176,10 @@ h1 .k{display:inline-block;animation:kelime .9s cubic-bezier(.2,.75,.2,1) both;a
 .zoom{animation:zoom 14s ease-out both}
 @keyframes zoom{from{transform:scale(1.14)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js [data-a]{opacity:1;transform:none;clip-path:none}}
+/* ── sahne: kaydırmaya bağlı katman (GSAP yüklenirse ve az-hareket istenmiyorsa .sahne gelir) ──
+   GSAP yalnız CSS değişkenlerini sürer; translate/rotate/scale ayrı özellik olduğu için mevcut transform animasyonlarıyla çakışmaz. */
+.sahne [data-s]{translate:var(--sx,0) var(--sy,0);rotate:var(--sr,0deg);scale:var(--ss,1)}
+.sahne .zaman:before,.sahne .zaman.gor:before{transform:scaleX(var(--z,0));transition:none}
 /* ── yeni kahramanlar ── */
 .k-tam{overflow:hidden}
 .k-dev{background:var(--bg);color:var(--ink);overflow:hidden}
@@ -413,5 +417,6 @@ if(f)f.addEventListener('submit',ev=>{ev.preventDefault();
  window.open(f.dataset.wa+'?text='+encodeURIComponent('Merhaba, web sitenizden yazıyorum. '+f.dataset.baslik+'\n\n'+satir.join('\n')),'_blank');});
 addEventListener('hashchange',()=>{const p=location.hash&&document.querySelector(location.hash);if(p&&p.classList.contains('v-sayfa'))p.scrollTop=0});
 </script>
+
 </body>
 </html>
