@@ -35,7 +35,7 @@ h3{font-size:21px;line-height:1.25}
 .btn.cizgi{border-color:currentColor;background:transparent}
 .btn.tam{width:100%}
 /* üst menü */
-.ustbar{position:sticky;top:0;z-index:20;background:#faf6f1ee;color:#2e1e13;border-bottom:1px solid #f0dbce;backdrop-filter:saturate(1.4) blur(10px)}
+.ustbar{position:sticky;top:0;z-index:20;background:#faf6f1ee;color:#2e1e13;border-bottom:1px solid #f0dbce}
 .ustbar .kap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:70px}
 .logo{font-size:26px;text-decoration:none;line-height:1;display:flex;flex-direction:column;gap:3px}
 .logo small{white-space:nowrap;font:600 10.5px/1 var(--gf);letter-spacing:2.6px;text-transform:uppercase;opacity:.75}
@@ -176,16 +176,12 @@ h1 .k{display:inline-block;animation:kelime .9s cubic-bezier(.2,.75,.2,1) both;a
 .zoom{animation:zoom 14s ease-out both}
 @keyframes zoom{from{transform:scale(1.14)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js [data-a]{opacity:1;transform:none;clip-path:none}}
-/* ── sahne: kaydırmaya bağlı katman (GSAP yüklenirse ve az-hareket istenmiyorsa .sahne gelir) ──
-   GSAP yalnız CSS değişkenlerini sürer; translate/rotate/scale ayrı özellik olduğu için mevcut transform animasyonlarıyla çakışmaz. */
-.sahne [data-s]{translate:var(--sx,0) var(--sy,0);rotate:var(--sr,0deg);scale:var(--ss,1)}
-.sahne .zaman:before,.sahne .zaman.gor:before{transform:scaleX(var(--z,0));transition:none}
 /* ── yeni kahramanlar ── */
 .k-tam{overflow:hidden}
 .k-dev{background:var(--bg);color:var(--ink);overflow:hidden}
 .k-dev.koyu{background:var(--koyu);color:var(--koyu-y)}
 .k-dev .kap{padding-top:56px}
-.kahraman.k-dev h1{font-size:clamp(54px,11.5vw,176px);line-height:.92;margin-bottom:26px}
+.kahraman.k-dev h1{font-size:clamp(54px,11.5vw,176px);line-height:1.02;margin-bottom:26px}
 .dev-alt{display:grid;gap:18px;border-top:1px solid var(--cizgi);padding-top:24px;align-items:end}
 .k-dev.koyu .dev-alt{border-color:rgba(255,255,255,.18)}
 .dev-alt .eylem{margin-top:0}
@@ -419,6 +415,5 @@ function ac(k,kay){if(!document.getElementById(k))return;ps.forEach(p=>p.classLi
 document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',ev=>{ev.preventDefault();ac(b.dataset.k,b.tagName==='A')}));
 if(location.hash)ac(location.hash.slice(1),true);
 </script>
-
 </body>
 </html>
